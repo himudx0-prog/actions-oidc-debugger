@@ -19,6 +19,8 @@ If you want just the code ([reference](https://github.com/github/actions-oidc-de
 
 # actions-oidc-debugger
 
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/himudx0-prog/actions-oidc-debugger?utm_source=badge)
+
 This action requests a JWT and prints the claims included within the JWT received from GitHub Actions.
 
 ## How to use this Action
@@ -96,6 +98,16 @@ This assumes you have `goenv` installed and the version listed in the `.go-versi
 ```bash
 go mod vendor && go mod tidy && go mod verify
 ```
+
+### Benchmarks
+
+Benchmarks live in `actionsoidc/actions-oidc_bench_test.go`. Run them with:
+
+```bash
+go test -run '^$' -bench=. ./...
+```
+
+The [CodSpeed](https://codspeed.io) workflow (`.github/workflows/codspeed.yml`) runs them on every pull request and on `main`, and reports performance changes on pull requests.
 
 ### Releasing
 
